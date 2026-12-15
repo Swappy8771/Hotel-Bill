@@ -1,0 +1,12 @@
+{
+  "name": "hotel-billing",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose stop db",
+    "migrate": "npm run migrate -w apps/api",
+    "test": "npm test -w apps/api",
+    "dev": "npm run dev -w apps/api"
+  }
+}

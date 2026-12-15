@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: hotelbilling-db
+    environment:
+      POSTGRES_USER: hb_owner
+      POSTGRES_PASSWORD: hb_owner_dev
+      POSTGRES_DB: hotelbilling
+    ports:
+      - "127.0.0.1:5440:5432"
+    volumes:
+      - hb_pgdata:/var/lib/postgresql/data
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+volumes:
+  hb_pgdata:

@@ -1,0 +1,9 @@
+{
+  "name": "@hb/print-agent",
+  "private": true,
+  "type": "module",
+  "description": "Runs at the restaurant. Connects out to the cloud and prints tickets on LAN thermal printers.",
+  "scripts": { "start": "tsx src/cli.ts" },
+  "dependencies": { "ws": "^8.18.0" },
+  "devDependencies": { "tsx": "^4.19.0", "@types/ws": "^8.5.0", "@types/node": "^22.0.0" }
+}

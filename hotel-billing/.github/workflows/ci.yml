@@ -1,0 +1,38 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: hb_owner
+          POSTGRES_PASSWORD: hb_owner_dev
+          POSTGRES_DB: hotelbilling
+        ports: ["5440:5432"]
+        options: >-
+          --health-cmd "pg_isready -U hb_owner" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_OWNER_URL: postgres://hb_owner:hb_owner_dev@127.0.0.1:5440/hotelbilling
+      DATABASE_APP_URL: postgres://hb_app:hb_app_dev@127.0.0.1:5440/hotelbilling
+      BASE_DOMAIN: localhost
+      JWT_SECRET: ci-only-secret-ci-only-secret-0123456789
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Create database roles
+        run: PGPASSWORD=hb_owner_dev psql -h 127.0.0.1 -p 5440 -U hb_owner -d hotelbilling -f docker/init.sql
+      - run: npm run migrate
+      - run: npm run typecheck -w apps/api
+      - name: Tests (includes tenant isolation and schema lint, blocking)
+        run: npm test
+      - name: Dependency audit
+        run: npm audit --omit=dev --audit-level=high
