@@ -1,0 +1,32 @@
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Secrets and local configuration. Only the .example file is kept.
+.env
+.env.*
+!.env.example
+
+# Per-hotel backups and data exports contain customer data and password hashes
+backup-*.json
+hotel-data-*.json
+*.before-restore-*.json
+backups/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Browser test output
+test-results/
+playwright-report/
+
+# Editor, OS and tool files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.claude/
